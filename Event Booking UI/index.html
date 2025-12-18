@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxeStay | Event & Hotel Booking</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <section class="hero">
+        <div class="overlay">
+            <h1>Reserve Your Moment</h1>
+            <p>Seamless booking for premium stays and events.</p>
+        </div>
+    </section>
+
+    <main class="container">
+        <div class="booking-grid">
+            <div class="selection-area">
+                <div class="card">
+                    <h3><i class="far fa-calendar-alt"></i> Select Dates</h3>
+                    <div class="date-inputs">
+                        <div class="input-group">
+                            <label>Check-In</label>
+                            <input type="date" id="checkIn" class="date-field">
+                        </div>
+                        <div class="input-group">
+                            <label>Check-Out</label>
+                            <input type="date" id="checkOut" class="date-field">
+                        </div>
+                    </div>
+                    <div id="dateError" class="error-msg">Check-out must be after check-in.</div>
+                </div>
+
+                <div id="roomList" class="room-list">
+                    </div>
+            </div>
+
+            <div class="form-area">
+                <form id="bookingForm" novalidate>
+                    <h3>Guest Details</h3>
+                    <div class="input-wrap">
+                        <input type="text" id="fullName" placeholder="Full Name" required>
+                        <span class="error-hint">Name is required</span>
+                    </div>
+                    <div class="input-wrap">
+                        <input type="email" id="email" placeholder="Email Address" required>
+                        <span class="error-hint">Enter a valid email</span>
+                    </div>
+                    <div class="input-wrap">
+                        <input type="tel" id="phone" placeholder="Phone (10 digits)" required>
+                        <span class="error-hint">Enter 10-digit number</span>
+                    </div>
+                    <textarea id="requests" placeholder="Special Requests (Optional)"></textarea>
+                    
+                    <button type="submit" class="submit-btn">Confirm Reservation</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <i class="fas fa-check-circle pulse"></i>
+            <h2>Booking Confirmed!</h2>
+            <p id="summaryText"></p>
+            <button onclick="location.reload()">Great!</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
